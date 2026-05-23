@@ -1,0 +1,289 @@
+/* ============================================================
+   IMSS Bienestar Zongolica – Sistema de Admisión de Pacientes
+   Estilos – Capa de Presentación
+   ============================================================ */
+
+/* ── Reset básico ─────────────────────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Variables de color (paleta IMSS) ─────────────────────── */
+:root {
+    --azul-imss:      #005a9e;
+    --azul-oscuro:    #003d6b;
+    --azul-claro:     #e8f0f8;
+    --verde-exito:    #2d6a2f;
+    --fondo-exito:    #e6f4ea;
+    --borde-exito:    #a8d5ac;
+    --rojo-error:     #b71c1c;
+    --fondo-error:    #fce8e8;
+    --borde-error:    #f5a0a0;
+    --gris-texto:     #555;
+    --gris-fondo:     #f0f4f8;
+    --blanco:         #ffffff;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gris-fondo);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+header {
+    background-color: var(--azul-imss);
+    color: var(--blanco);
+    padding: 18px 32px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header-icono {
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.header-texto h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.header-texto p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 3px;
+}
+
+/* ── Main: grid de dos columnas ───────────────────────────── */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 28px;
+    max-width: 1100px;
+    margin: 32px auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+/* ── Secciones (tarjetas) ─────────────────────────────────── */
+section {
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+section h2 {
+    color: var(--azul-imss);
+    font-size: 1.15rem;
+    font-weight: 700;
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+}
+
+/* ── Formulario ───────────────────────────────────────────── */
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--gris-texto);
+    margin-bottom: 7px;
+}
+
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #ccd6e0;
+    border-radius: 7px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafcfe;
+}
+
+.campo input:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--azul-imss);
+    box-shadow: 0 0 0 3px rgba(0, 90, 158, 0.15);
+    background: var(--blanco);
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.ayuda {
+    display: block;
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+/* ── Botón Guardar ────────────────────────────────────────── */
+.btn-guardar {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--azul-imss);
+    color: var(--blanco);
+    border: none;
+    border-radius: 7px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 6px;
+}
+
+.btn-guardar:hover  { background-color: #004a8c; }
+.btn-guardar:active { transform: scale(0.98); }
+
+/* ── Mensajes de respuesta ────────────────────────────────── */
+.mensaje {
+    margin-top: 18px;
+    padding: 13px 16px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.mensaje.exito {
+    background-color: var(--fondo-exito);
+    color: var(--verde-exito);
+    border: 1.5px solid var(--borde-exito);
+}
+
+.mensaje.error {
+    background-color: var(--fondo-error);
+    color: var(--rojo-error);
+    border: 1.5px solid var(--borde-error);
+}
+
+.mensaje.oculto { display: none; }
+
+/* ── Encabezado de la lista ───────────────────────────────── */
+.lista-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--azul-claro);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+}
+
+.lista-encabezado h2 {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.btn-actualizar {
+    padding: 7px 16px;
+    background-color: var(--azul-claro);
+    color: var(--azul-imss);
+    border: 1.5px solid var(--azul-imss);
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-actualizar:hover { background-color: #d0e4f5; }
+
+/* ── Tabla de pacientes ───────────────────────────────────── */
+.tabla-pacientes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.tabla-pacientes th {
+    background-color: var(--azul-imss);
+    color: var(--blanco);
+    padding: 11px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.4px;
+}
+
+.tabla-pacientes th:first-child { border-radius: 6px 0 0 0; }
+.tabla-pacientes th:last-child  { border-radius: 0 6px 0 0; }
+
+.tabla-pacientes td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e8ecf0;
+    vertical-align: top;
+    line-height: 1.4;
+}
+
+.tabla-pacientes tbody tr:nth-child(even) { background-color: #f5f8fb; }
+.tabla-pacientes tbody tr:hover           { background-color: var(--azul-claro); }
+
+/* ── Estados de la lista ──────────────────────────────────── */
+.estado-carga,
+.sin-datos,
+.error-lista {
+    text-align: center;
+    padding: 30px 16px;
+    font-style: italic;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.error-lista { color: var(--rojo-error); }
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+    background-color: var(--azul-oscuro);
+    color: #a8c8e8;
+    text-align: center;
+    padding: 18px 16px;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-top: auto;
+}
+
+footer .capas {
+    margin-top: 5px;
+    opacity: 0.7;
+    font-size: 0.75rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 780px) {
+    main {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+        margin: 20px auto;
+        gap: 20px;
+    }
+
+    .header-texto h1 { font-size: 1.2rem; }
+}
